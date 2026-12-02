@@ -7,3 +7,67 @@ Fecha: 02/12/2026
 
 IA UTILIZADA: Claude (Anthropic) — modelo Claude Opus 5.5, en la aplicación Claude (Claude Code)
 ENLACE A LA IA: https://claude.ai
+WEB PUBLICADA: https://jrodrei0511-cyber.github.io/Proyecto/
+
+Todos los prompts aparecen en orden y con el texto tal como se escribió.
+Debajo de cada uno se indica entre corchetes para qué sirvió.
+
+
+------------------------------------------------------------
+1. DESARROLLO DE LA PÁGINA
+------------------------------------------------------------
+
+PROMPT 1
+[Se adjuntó el enunciado del exámen]
+
+PROMPT 2
+Puedes crear la carpeta de drive?
+  [Creación de la carpeta de Google Drive de prácticas y enlace en el menú.]
+
+PROMPT 3
+Sí, compártela
+  [Intento de compartir la carpeta; la IA no pudo porque su conector no lo permite.
+   El alumno la comparte manualmente desde Google Drive.]
+
+PROMPT 4
+Qué queda por hacer
+
+PROMPT 5
+donde se esncuentra prompts.txt
+
+PROMPT 6
+Como entrar a verlo
+
+PROMPT 7
+qué queda por hacer?
+
+PROMPT 8
+en el paso 3, donde está la carpeta proyecto para arrastrar las cosas
+
+PROMPT 10
+Guarda la carpeta en el escritorio
+  [La IA guardó el proyecto en una carpeta del Escritorio.]
+
+PROMPT 11
+https://github.com/jrodrei0511-cyber/aplicaciones-web
+
+PROMPT 12
+Dónde se encuentra el repositorio
+
+PROMPT 13
+https://github.com/jrodrei0511-cyber/Proyecto
+  [La IA comprobó que la web publicada funcionaba: CSS, imagen, rutas y segunda página.]
+
+PROMPT 14
+Cómo subo el repositorio aplicaciones web a drive
+
+============================================================
+TRABAJO REALIZADO POR EL ALUMNO
+============================================================
+- Revisión del resultado generado y petición de correcciones.
+- Creación del repositorio "Proyecto" en GitHub, subida de los archivos
+  y activación de GitHub Pages: https://jrodrei0511-cyber.github.io/Proyecto/
+- Prácticas anteriores del módulo en el repositorio "aplicaciones-web".
+- Subida de las prácticas a la carpeta de Google Drive.
+- Compartir la carpeta de Drive con "Cualquier persona con el enlace".
+- Comprobación final de la entrega y cumplimentación de la hoja del examen.

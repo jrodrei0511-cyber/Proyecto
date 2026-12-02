@@ -1,0 +1,9 @@
+============================================================
+PROMPTS UTILIZADOS CON LA IA — Examen Práctico HTML5 y CSS3
+Alumno: Juan Jesús Rodríguez Reina
+Curso: 2º CFGM SMR — Aplicaciones Web — IES Rafael Alberti (Cádiz)
+Fecha: 02/12/2026
+============================================================
+
+IA UTILIZADA: Claude (Anthropic) — modelo Claude Opus 5.5, en la aplicación Claude (Claude Code)
+ENLACE A LA IA: https://claude.ai

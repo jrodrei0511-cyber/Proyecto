@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  agrupaciones.html — Segunda página enlazada del Examen AW
+  Mantiene la misma estética que index.html reutilizando css/estilos.css
+  Contenido: las cuatro modalidades del Concurso Oficial de Agrupaciones
+  Autor: Juan Jesús Rodríguez Reina
+  ============================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport para el diseño responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modalidades de agrupaciones del Carnaval de Cádiz: comparsas, chirigotas, coros y cuartetos.">
+  <title>Agrupaciones — Juan Jesús Rodríguez Reina | Carnaval de Cádiz</title>
+  <!-- Misma hoja de estilos (ruta relativa) para conservar la estética -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ===================== CABECERA FIJA (igual que en index) ===================== -->
+  <header class="cabecera">
+    <h1>Examen AW — Juan Jesús Rodríguez Reina</h1>
+    <p class="subtitulo">Agrupaciones del Carnaval de Cádiz</p>
+  </header>
+
+  <div class="contenedor">
+
+    <!-- ===================== MENÚ LATERAL =====================
+         Mismo menú que la portada; aquí el último enlace vuelve al inicio. -->
+    <aside class="lateral">
+      <nav aria-label="Menú principal">
+        <h2>Enlaces</h2>
+        <ul class="menu">
+          <li><a href="https://www.carnavaldecadiz.com/" target="_blank" rel="noopener">Carnaval Cádiz</a></li>
+          <li><a href="https://www.google.com/" target="_blank" rel="noopener">Google</a></li>
+          <!-- Enlace a la carpeta de Google Drive con las prácticas del módulo -->
+          <li><a href="https://drive.google.com/drive/folders/1g3zG0ILsmfKSFNZHQ83ytz0aHZfqM85W" target="_blank" rel="noopener">Mi Google Drive</a></li>
+          <!-- Enlace interno de vuelta a la página principal -->
+          <li><a href="index.html">Volver al inicio</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===================== CONTENIDO PRINCIPAL =====================
+         Tres cajas con la misma clase .caja para heredar bordes, pie y responsive. -->
+    <main class="cajas">
+
+      <!-- Caja 1: Comparsas -->
+      <article class="caja">
+        <h2 class="caja-titulo">Comparsas</h2>
+        <div class="caja-contenido">
+          <p>
+            Agrupaciones de entre 10 y 15 componentes que destacan por su
+            <strong>calidad musical</strong> y letras poéticas, a menudo de crítica social.
+            Cantan pasodobles, cuplés y un popurrí, acompañados de guitarras, bombo y caja.
+          </p>
+        </div>
+        <footer class="caja-pie">Lirismo y crítica</footer>
+      </article>
+
+      <!-- Caja 2: Chirigotas -->
+      <article class="caja">
+        <h2 class="caja-titulo">Chirigotas</h2>
+        <div class="caja-contenido">
+          <p>
+            Entre 7 y 12 componentes cuyo objetivo es <strong>hacer reír</strong>.
+            Su tipo (disfraz) y su humor ácido sobre la actualidad son su sello.
+            Son la modalidad más querida en las calles de Cádiz.
+          </p>
+        </div>
+        <footer class="caja-pie">Humor gaditano</footer>
+      </article>
+
+      <!-- Caja 3: Coros y cuartetos, en una lista para estructurar la información -->
+      <article class="caja">
+        <h2 class="caja-titulo">Coros y cuartetos</h2>
+        <div class="caja-contenido">
+          <ul class="lista">
+            <li><strong>Coros:</strong> hasta 45 componentes que cantan tangos sobre una batea
+              (carroza) con orquesta de guitarras, bandurrias y laúdes.</li>
+            <li><strong>Cuartetos:</strong> de 3 a 5 componentes; teatro cómico con
+              parodia, apenas acompañados por pitos y palillos.</li>
+          </ul>
+        </div>
+        <footer class="caja-pie">Tradición y teatro</footer>
+      </article>
+
+    </main>
+  </div>
+
+  <!-- ===================== PIE FIJO CON GRADIENTE ===================== -->
+  <footer class="pie">
+    <p>&copy; 2026 Juan Jesús Rodríguez Reina · 2º SMR · Aplicaciones Web — ¡Viva el Carnaval de Cádiz!</p>
+  </footer>
+
+</body>
+</html>

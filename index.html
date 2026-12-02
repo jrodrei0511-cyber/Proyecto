@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  index.html — Página principal del Examen AW (HTML5 y CSS3)
+  Tema: Carnaval de Cádiz
+  Autor: Juan Jesús Rodríguez Reina
+  Estructura: cabecera fija · menú lateral · 3 cajas centrales · pie fijo
+  ============================================================
+-->
+<html lang="es">
+<head>
+  <!-- Codificación UTF-8 para mostrar correctamente tildes y la "ñ" -->
+  <meta charset="UTF-8">
+  <!-- Viewport: imprescindible para que las @media queries funcionen en móviles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Descripción de la página para buscadores -->
+  <meta name="description" content="Página temática sobre el Carnaval de Cádiz: historia, Gran Teatro Falla y calendario del COAC.">
+  <title>Examen AW — Juan Jesús Rodríguez Reina | Carnaval de Cádiz</title>
+  <!-- Hoja de estilos externa con RUTA RELATIVA a la carpeta css/ -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ===================== CABECERA FIJA =====================
+       <header> semántico. Se queda fijo arriba mediante position: fixed (ver CSS).
+       Incluye el nombre completo del alumno, tal como exige el enunciado. -->
+  <header class="cabecera">
+    <h1>Examen AW — Juan Jesús Rodríguez Reina</h1>
+    <p class="subtitulo">Carnaval de Cádiz · IES Rafael Alberti</p>
+  </header>
+
+  <!-- ===================== CONTENEDOR GENERAL =====================
+       Agrupa el menú lateral y el contenido principal en dos columnas (Flexbox). -->
+  <div class="contenedor">
+
+    <!-- ===================== MENÚ DE NAVEGACIÓN IZQUIERDO =====================
+         <aside> + <nav>: navegación secundaria con enlaces funcionales.
+         Todos los enlaces tienen efecto :hover definido en el CSS. -->
+    <aside class="lateral">
+      <nav aria-label="Menú principal">
+        <h2>Enlaces</h2>
+        <ul class="menu">
+          <!-- Enlace externo a la web oficial de turismo de Cádiz sobre el Carnaval -->
+          <li><a href="https://www.carnavaldecadiz.com/" target="_blank" rel="noopener">Carnaval Cádiz</a></li>
+          <!-- Enlace a Google -->
+          <li><a href="https://www.google.com/" target="_blank" rel="noopener">Google</a></li>
+          <!-- Enlace directo a la carpeta compartida de Google Drive con las prácticas del módulo.
+               URL real de la carpeta de Google Drive con las prácticas del módulo. -->
+          <li><a href="https://drive.google.com/drive/folders/1g3zG0ILsmfKSFNZHQ83ytz0aHZfqM85W" target="_blank" rel="noopener">Mi Google Drive</a></li>
+          <!-- Enlace interno (ruta relativa) a la segunda página del proyecto -->
+          <li><a href="agrupaciones.html">Agrupaciones (2ª web)</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===================== CONTENIDO PRINCIPAL =====================
+         <main> contiene las tres cajas alineadas horizontalmente (Flexbox). -->
+    <main class="cajas">
+
+      <!-- ---------- CAJA 1: texto informativo ---------- -->
+      <article class="caja">
+        <h2 class="caja-titulo">Origen e historia</h2>
+        <div class="caja-contenido">
+          <p>
+            El <strong>Carnaval de Cádiz</strong> es una de las fiestas más populares de España.
+            Sus raíces se remontan al siglo&nbsp;XVI, cuando el puerto gaditano mantenía un intenso
+            comercio con Venecia y Génova, de donde llegaron las máscaras y el gusto por la sátira.
+          </p>
+          <p>
+            Su seña de identidad es el ingenio: <em>chirigotas</em>, <em>comparsas</em>,
+            <em>coros</em> y <em>cuartetos</em> cantan con humor y crítica la actualidad.
+            Durante la dictadura fue prohibido y se celebró como «Fiestas Típicas Gaditanas»,
+            hasta recuperar su nombre en 1977.
+          </p>
+        </div>
+        <!-- Pie propio de la caja (requisito: cada caja tiene su pie) -->
+        <footer class="caja-pie">Pie de caja 1</footer>
+      </article>
+
+      <!-- ---------- CAJA 2: imagen centrada ---------- -->
+      <article class="caja">
+        <h2 class="caja-titulo">Gran Teatro Falla</h2>
+        <!-- <figure> para la imagen; el CSS la centra y usa object-fit para no deformarla -->
+        <figure class="caja-contenido caja-imagen">
+          <!-- RUTA RELATIVA a la carpeta img/. El atributo alt describe la imagen (accesibilidad) -->
+          <img src="img/Gran_Teatro_Falla.jpg" alt="Fachada del Gran Teatro Falla de Cádiz">
+          <!-- Pie de foto con el crédito: Zarateman, Wikimedia Commons, licencia CC0 (dominio público) -->
+          <figcaption>Sede del Concurso Oficial de Agrupaciones (COAC).<br>
+            <small>Foto: <a href="https://commons.wikimedia.org/wiki/File:C%C3%A1diz_-_Gran_Teatro_Falla_01.jpg" target="_blank" rel="noopener">Zarateman</a>, Wikimedia Commons (CC0)</small>
+          </figcaption>
+        </figure>
+        <footer class="caja-pie">Gran Teatro Falla</footer>
+      </article>
+
+      <!-- ---------- CAJA 3: tabla de 5 columnas (Lunes a Viernes) ---------- -->
+      <article class="caja">
+        <h2 class="caja-titulo">Tablas</h2>
+        <div class="caja-contenido">
+          <!-- Tabla del calendario semanal del COAC.
+               1ª columna destacada mediante CSS (td:first-child / th:first-child).
+               4ª fila combinada con colspan="5" y centrada. -->
+          <table class="tabla">
+            <caption>Semana de semifinales</caption>
+            <!-- Fila 1: cabecera con los días de la semana -->
+            <thead>
+              <tr>
+                <th scope="col">Lun</th>
+                <th scope="col">Mar</th>
+                <th scope="col">Mié</th>
+                <th scope="col">Jue</th>
+                <th scope="col">Vie</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Fila 2: modalidad que actúa cada día -->
+              <tr>
+                <td>Coros</td>
+                <td>Comp.</td>
+                <td>Chirig.</td>
+                <td>Cuart.</td>
+                <td>Final</td>
+              </tr>
+              <!-- Fila 3: hora de comienzo -->
+              <tr>
+                <td>20:00</td>
+                <td>20:30</td>
+                <td>20:30</td>
+                <td>21:00</td>
+                <td>22:00</td>
+              </tr>
+              <!-- Fila 4: celda combinada que ocupa las 5 columnas (colspan="5") -->
+              <tr>
+                <td colspan="5" class="fila-combinada">Todas las sesiones en el Gran Teatro Falla</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <footer class="caja-pie">Pie de caja 3</footer>
+      </article>
+
+    </main>
+  </div>
+
+  <!-- ===================== PIE FIJO =====================
+       <footer> semántico fijado abajo con position: fixed y fondo linear-gradient. -->
+  <footer class="pie">
+    <p>&copy; 2026 Juan Jesús Rodríguez Reina · 2º SMR · Aplicaciones Web — ¡Viva el Carnaval de Cádiz!</p>
+  </footer>
+
+</body>
+</html>

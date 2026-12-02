@@ -1,0 +1,372 @@
+/* ============================================================
+   estilos.css — Hoja de estilos del Examen AW (Carnaval de Cádiz)
+   Autor: Juan Jesús Rodríguez Reina
+   Índice:
+     0. Variables de color y medidas
+     1. Reset y estilos base
+     2. Cabecera fija
+     3. Contenedor general (menú + contenido)
+     4. Menú lateral con :hover
+     5. Cajas centrales (Flexbox)
+     6. Caja 2: imagen sin deformar
+     7. Caja 3: tabla
+     8. Pie fijo con linear-gradient
+     9. Diseño responsive (@media)
+   ============================================================ */
+
+
+/* ---------- 0. VARIABLES ----------
+   Custom properties en :root para reutilizar colores y alturas
+   en toda la hoja y cambiarlos desde un único sitio. */
+:root {
+  --fondo: #1f2a37;          /* Azul oscuro general de la página */
+  --fondo-caja: #2c3a4b;     /* Fondo de cada caja central */
+  --borde: #c9d3df;          /* Color de los bordes definidos de las cajas */
+  --texto: #f1f4f8;          /* Texto principal claro */
+  --acento: #f4b400;         /* Amarillo carnavalero (hover, títulos) */
+  --morado: #7b2cbf;         /* Morado: inicio del degradado del pie */
+  --rojo: #d62828;           /* Rojo: tono central del degradado */
+  --alto-cabecera: 80px;     /* Altura reservada para la cabecera fija */
+  --alto-pie: 50px;          /* Altura reservada para el pie fijo */
+}
+
+
+/* ---------- 1. RESET Y BASE ---------- */
+
+/* box-sizing: border-box hace que padding y borde se incluyan en el ancho,
+   evitando que las cajas se desborden. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Tipografía legible y colores base del documento.
+   El padding superior e inferior deja hueco para cabecera y pie fijos,
+   que al estar fuera del flujo taparían el contenido. */
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  background-color: var(--fondo);
+  color: var(--texto);
+  padding-top: calc(var(--alto-cabecera) + 20px);
+  padding-bottom: calc(var(--alto-pie) + 20px);
+}
+
+
+/* ---------- 2. CABECERA FIJA ---------- */
+
+/* position: fixed + top/left/right: 0 la ancla arriba ocupando todo el ancho.
+   z-index alto para que quede por encima del contenido al hacer scroll. */
+.cabecera {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--alto-cabecera);
+  z-index: 100;
+  display: flex;               /* Flexbox en columna para centrar título y subtítulo */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #111a24;
+  border-bottom: 3px solid var(--acento);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.cabecera h1 {
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.cabecera .subtitulo {
+  font-size: 0.9rem;
+  color: var(--acento);
+}
+
+
+/* ---------- 3. CONTENEDOR GENERAL ----------
+   Flexbox horizontal: menú lateral a la izquierda y cajas a la derecha. */
+.contenedor {
+  display: flex;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;              /* Centra el bloque en pantallas anchas */
+  padding: 0 20px;
+}
+
+
+/* ---------- 4. MENÚ LATERAL ---------- */
+
+/* flex: 0 0 200px → ancho fijo de 200px, sin crecer ni encogerse. */
+.lateral {
+  flex: 0 0 200px;
+}
+
+.lateral h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: var(--acento);
+  margin-bottom: 10px;
+}
+
+/* Se quitan las viñetas por defecto de la lista */
+.menu {
+  list-style: none;
+}
+
+.menu li {
+  margin-bottom: 8px;
+}
+
+/* Cada enlace se muestra como bloque para que toda la fila sea clicable.
+   transition suaviza el cambio de colores al pasar el ratón. */
+.menu a {
+  display: block;
+  padding: 8px 12px;
+  color: var(--texto);
+  text-decoration: none;
+  border-left: 4px solid transparent;
+  border-radius: 4px;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.3s;
+}
+
+/* EFECTO :hover visible (requisito): cambia fondo, color, borde y desplaza el enlace.
+   :focus aplica el mismo efecto al navegar con teclado (accesibilidad). */
+.menu a:hover,
+.menu a:focus {
+  background-color: var(--acento);
+  color: #111a24;
+  border-left-color: var(--rojo);
+  transform: translateX(6px);
+}
+
+
+/* ---------- 5. CAJAS CENTRALES (FLEXBOX) ---------- */
+
+/* El <main> es un contenedor flex: las 3 cajas quedan alineadas horizontalmente.
+   align-items: stretch iguala la altura de las tres. */
+.cajas {
+  flex: 1;                     /* Ocupa todo el espacio que deja el menú */
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Cada caja: borde definido y flex en columna para empujar su pie abajo. */
+.caja {
+  flex: 1 1 0;                 /* Las tres cajas comparten el ancho a partes iguales */
+  min-width: 0;                /* Permite encoger la caja sin que la tabla la desborde */
+  display: flex;
+  flex-direction: column;
+  background-color: var(--fondo-caja);
+  border: 2px solid var(--borde);
+  border-radius: 8px;
+  overflow: hidden;            /* Recorta el contenido a las esquinas redondeadas */
+}
+
+/* Título de cada caja */
+.caja-titulo {
+  padding: 10px;
+  font-size: 1.1rem;
+  text-align: center;
+  color: var(--acento);
+  border-bottom: 1px solid var(--borde);
+}
+
+/* flex: 1 hace que el contenido crezca y el pie quede siempre al fondo */
+.caja-contenido {
+  flex: 1;
+  padding: 15px;
+}
+
+.caja-contenido p + p {
+  margin-top: 10px;            /* Separación entre párrafos consecutivos */
+}
+
+/* Lista de la segunda página */
+.lista {
+  padding-left: 18px;
+}
+
+.lista li + li {
+  margin-top: 10px;
+}
+
+/* Pie propio de cada caja */
+.caja-pie {
+  padding: 8px;
+  text-align: center;
+  font-weight: bold;
+  background-color: #d7dee7;
+  color: #1f2a37;
+  border-top: 2px solid var(--borde);
+}
+
+
+/* ---------- 6. CAJA 2: IMAGEN ---------- */
+
+/* Flex en columna para centrar la imagen horizontal y verticalmente */
+.caja-imagen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* max-width: 100% → nunca supera el ancho de la caja.
+   height: auto + object-fit: cover → mantiene la proporción y NO se deforma. */
+.caja-imagen img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid var(--borde);
+}
+
+.caja-imagen figcaption {
+  font-size: 0.85rem;
+  font-style: italic;
+  text-align: center;
+}
+
+/* Enlace del crédito de la foto: color de acento para distinguirlo del texto */
+.caja-imagen figcaption a {
+  color: var(--acento);
+}
+
+
+/* ---------- 7. CAJA 3: TABLA ---------- */
+
+/* width: 100% ocupa la caja; border-collapse une los bordes de celdas contiguas */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.tabla caption {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+/* Bordes y relleno de todas las celdas */
+.tabla th,
+.tabla td {
+  border: 1px solid var(--borde);
+  padding: 6px 4px;
+}
+
+/* Cabecera con los días de la semana */
+.tabla thead th {
+  background-color: #111a24;
+  color: var(--acento);
+}
+
+/* PRIMERA COLUMNA DESTACADA (requisito): fondo amarillo y negrita */
+.tabla th:first-child,
+.tabla td:first-child {
+  background-color: var(--acento);
+  color: #111a24;
+  font-weight: bold;
+}
+
+/* 4ª FILA COMBINADA (colspan="5"): centrada y con estilo propio.
+   Se redefine el fondo para que no herede el de "primera columna". */
+.tabla td.fila-combinada {
+  text-align: center;
+  font-style: italic;
+  font-weight: normal;
+  background-color: #3d4f66;
+  color: var(--texto);
+}
+
+
+/* ---------- 8. PIE FIJO CON GRADIENTE ---------- */
+
+/* position: fixed + bottom: 0 lo ancla abajo.
+   linear-gradient (requisito): degradado lineal de morado a rojo y amarillo,
+   los colores del carnaval. */
+.pie {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--alto-pie);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 10px;
+  background: linear-gradient(90deg, var(--morado), var(--rojo), var(--acento));
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);  /* Legibilidad sobre el degradado */
+}
+
+
+/* ---------- 9. DISEÑO RESPONSIVE ---------- */
+
+/* TABLETS (≤ 1024px): el menú pasa arriba y las cajas siguen en fila. */
+@media (max-width: 1024px) {
+  .contenedor {
+    flex-direction: column;
+  }
+
+  .lateral {
+    flex: none;
+  }
+
+  /* El menú se muestra en horizontal para ahorrar espacio vertical */
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .menu li {
+    margin-bottom: 0;
+  }
+}
+
+/* MÓVILES (≤ 768px): las 3 cajas se apilan en UNA SOLA COLUMNA (requisito). */
+@media (max-width: 768px) {
+  :root {
+    --alto-cabecera: 70px;     /* Cabecera algo más baja en pantallas pequeñas */
+    --alto-pie: 56px;
+  }
+
+  .cabecera {
+    padding: 0 10px;           /* Evita que el título toque los bordes */
+  }
+
+  .cabecera h1 {
+    font-size: 1rem;
+  }
+
+  .cajas {
+    flex-direction: column;    /* Cambio clave: de fila a columna */
+  }
+
+  /* En columna, flex-basis 0 dejaría las cajas con altura 0:
+     flex: none hace que cada caja mida lo que ocupa su contenido. */
+  .caja {
+    flex: none;
+  }
+
+  .contenedor {
+    padding: 0 12px;
+  }
+
+  .pie {
+    font-size: 0.75rem;
+  }
+}
